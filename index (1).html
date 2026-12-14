@@ -1,0 +1,2057 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แบบบันทึกกิจกรรมหน้างาน CSR ระยอง (Activity Tracker)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f2f5f4;
+      --surface: #ffffff;
+      --surface-alt: #f7faf9;
+      --border: #dce4e0;
+      --ink: #13231c;
+      --muted: #586b62;
+      --line-green: #06c755;
+      --line-green-dark: #05a847;
+      --dusit-teal: #0f5346;
+      --dusit-gold: #b58938;
+      --sheets-green: #0f9d58;
+      --danger: #d92d20;
+      --amber: #d97706;
+      --blue: #0284c7;
+      --purple: #7c3aed;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 8px rgba(15, 35, 25, 0.06), 0 1px 2px rgba(15, 35, 25, 0.04);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: 'IBM Plex Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header Shell */
+    .app-header {
+      background: var(--dusit-teal);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--line-green);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: var(--space-2);
+      background: rgba(0, 0, 0, 0.22);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .nav-tab {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.84);
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--dusit-teal);
+    }
+
+    .nav-tab:focus-visible {
+      outline: 2px solid var(--line-green);
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-6);
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 470px 1fr;
+      }
+    }
+
+    /* Mobile Web Interface Frame */
+    .liff-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .liff-topbar {
+      background: #1e232a;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .liff-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .line-pill {
+      background: var(--line-green);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.3px;
+    }
+
+    .liff-user-bar {
+      background: linear-gradient(135deg, #0f5346 0%, #146c5b 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .liff-user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .liff-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .liff-user-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .liff-event-tag {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.84);
+      margin: 2px 0 0;
+    }
+
+    .liff-scope-chip {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .liff-body {
+      padding: var(--space-4);
+    }
+
+    .section-divider {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin: 4px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* 4 Activity Category Tabs */
+    .category-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: var(--space-4);
+    }
+
+    .cat-btn {
+      font: inherit;
+      padding: 10px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--line-green);
+      background: #f0fdf4;
+    }
+
+    .cat-btn.active {
+      background: #ecfdf3;
+      border-color: var(--line-green);
+      color: #065f46;
+      box-shadow: 0 0 0 1px var(--line-green);
+    }
+
+    .cat-btn:focus-visible {
+      outline: 2px solid var(--line-green);
+      outline-offset: 2px;
+    }
+
+    .cat-icon {
+      font-size: 20px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .cat-btn-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .cat-scope-sub {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cat-btn.active .cat-scope-sub {
+      color: #047857;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: var(--space-3);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .form-control {
+      width: 100%;
+      font: inherit;
+      font-size: 13.5px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--line-green);
+      box-shadow: 0 0 0 3px rgba(6, 199, 85, 0.15);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: var(--space-2);
+    }
+
+    .custom-input-box {
+      margin-top: 8px;
+      padding: 10px;
+      background: #f8faf9;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-sm);
+    }
+
+    .condition-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: var(--space-3);
+    }
+
+    .condition-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dusit-teal);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Live Preview Card Inside LINE UI */
+    .activity-summary-preview {
+      background: #f8faf9;
+      border: 1px dashed #b8c9c0;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin: var(--space-4) 0;
+    }
+
+    .summary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .summary-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .summary-text {
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .summary-subtext {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-line-submit {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--line-green);
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn-line-submit:hover {
+      background: var(--line-green-dark);
+    }
+
+    .btn-line-submit:active {
+      transform: translateY(1px);
+    }
+
+    .btn-line-submit:focus-visible {
+      outline: 2px solid var(--dusit-teal);
+      outline-offset: 2px;
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--danger);
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      display: none;
+    }
+
+    /* Right Panel: KPIs + Google Sheets Log Table */
+    .panel-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-unit {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Google Sheets Database Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .sheets-header {
+      background: #f8faf9;
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-4) var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .sheets-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sheets-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #e6f4ea;
+      color: var(--sheets-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      border: 1px solid #ceead6;
+    }
+
+    .sheets-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .sheets-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .scope-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--dusit-teal);
+      color: var(--ink);
+    }
+
+    .filter-pill.active {
+      background: var(--dusit-teal);
+      border-color: var(--dusit-teal);
+      color: #ffffff;
+    }
+
+    .webhook-bar {
+      padding: 10px var(--space-6);
+      background: #fcfdfd;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .webhook-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .webhook-input {
+      flex: 1;
+      min-width: 220px;
+      font: inherit;
+      font-size: 12px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .webhook-status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .sheets-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .sheets-table th {
+      background: #f1f5f3;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid #e7eeea;
+      white-space: nowrap;
+    }
+
+    .sheets-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid #f0f4f1;
+      vertical-align: top;
+    }
+
+    .sheets-table tr:hover td {
+      background: #f9fbfa;
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .row-index {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+      background: #f8faf9;
+      width: 34px;
+    }
+
+    /* Scope & Category Badges */
+    .scope-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .scope-1 {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .scope-2 {
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1px solid #ddd6fe;
+    }
+
+    .scope-3 {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+    }
+
+    .condition-list {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .btn-delete {
+      font: inherit;
+      font-size: 12px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-delete:hover {
+      color: var(--danger);
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .empty-state {
+      padding: 44px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+
+    .empty-state-desc {
+      font-size: 13px;
+      margin: 0 auto;
+      max-width: 520px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Setup Guide View */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 920px) {
+      .guide-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow);
+    }
+
+    .guide-card h2 {
+      margin: 0 0 var(--space-3);
+      font-size: 18px;
+    }
+
+    .step-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .step-list li {
+      margin-bottom: 10px;
+    }
+
+    .code-block {
+      background: #141c18;
+      color: #e2ece7;
+      padding: var(--space-4);
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.5;
+      margin-top: var(--space-3);
+    }
+
+    .copy-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: var(--space-3);
+    }
+
+    .btn-secondary {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      border-color: #c2d0c8;
+    }
+
+    /* Locked overlay styles */
+    .lock-overlay {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 48px 24px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge">CSR</div>
+        <div>
+          <h1 class="brand-title">แบบบันทึกกิจกรรมหน้างาน CSR ระยอง (Activity Tracker)</h1>
+          <p class="brand-subtitle">ระบบรวบรวมกิจกรรมสำหรับผู้ร่วมงานทุกสังกัด เชื่อมโยงข้อมูลลง Google Sheets แบบเรียลไทม์เพื่อใช้คำนวณคาร์บอนฟุตพริ้นท์ต่อภายหลัง</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: MOBILE LOGGER + GOOGLE SHEETS DATABASE -->
+    <section id="viewApp" class="workspace-grid">
+      <!-- Left: Mobile Web Form Frame -->
+      <div class="liff-frame" aria-label="หน้าจอมือถือสำหรับกรอกข้อมูลกิจกรรม">
+        <div class="liff-topbar">
+          <div class="liff-topbar-left">
+            <span class="line-pill">WEB FORM</span>
+            <span>CSR Activity Tracker</span>
+          </div>
+          <span style="color: rgba(255,255,255,0.7); font-size: 12px;">จ.ระยอง</span>
+        </div>
+
+        <div class="liff-user-bar">
+          <div class="liff-user-info">
+            <div class="liff-avatar" id="avatarInitials">ผู้</div>
+            <div>
+              <p class="liff-user-name" id="displayRecorderName">ผู้เข้าร่วมกิจกรรม</p>
+              <p class="liff-event-tag" id="displayRecorderGroup">มาจาก: (โปรดระบุบริษัทด้านล่าง)</p>
+            </div>
+          </div>
+          <span class="liff-scope-chip" id="activeScopeBadge">Scope 3</span>
+        </div>
+
+        <div class="liff-body">
+          <!-- Participant Profile Section -->
+          <div class="section-divider">ข้อมูลผู้บันทึก / สังกัดผู้เข้าร่วมงาน</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="recorderNameInput">ชื่อ-นามสกุล / ชื่อเรียกหน้างาน</label>
+              <input
+                type="text"
+                id="recorderNameInput"
+                class="form-control"
+                value=""
+                placeholder="ระบุชื่อของคุณ"
+                oninput="updateRecorderProfile()"
+              >
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="participantGroup">มาจากบริษัท / หน่วยงานใด?</label>
+              <input
+                type="text"
+                id="participantGroup"
+                class="form-control"
+                value=""
+                placeholder="พิมพ์ระบุชื่อบริษัท/หน่วยงานอิสระ"
+                oninput="updateRecorderProfile()"
+              >
+            </div>
+          </div>
+
+          <!-- PDPA Privacy Consent Box -->
+          <div class="form-group" style="margin-top: 8px;">
+            <label class="form-label" style="display: flex; align-items: flex-start; gap: 8px; font-weight: normal; cursor: pointer; line-height: 1.4;">
+              <input type="checkbox" id="pdpaConsentInput" checked onchange="updateRecorderProfile()" style="width: 17px; height: 17px; accent-color: var(--line-green); margin-top: 2px;">
+              <span style="font-size: 12px; color: var(--ink);">
+                <strong>ความยินยอมด้านข้อมูล (PDPA Consent):</strong> ยินยอมให้แสดงข้อมูลชื่อ/องค์กรเพื่อจัดแสดงในหน้าสรุปผลกิจกรรม (หากไม่ติ๊ก ระบบจะทำการบดบังข้อมูลและทำ Hashing เข้ารหัสชื่อและสังกัดโดยอัตโนมัติเพื่อความเป็นส่วนตัวสูงสุด)
+              </span>
+            </label>
+          </div>
+
+          <!-- 4 Main Activity Categories Mapped to Scope 1, 2, 3 -->
+          <div class="section-divider">เลือกหมวดหมู่กิจกรรมที่ต้องการบันทึก (แยกตาม Scope 1, 2, 3)</div>
+          <div class="category-tabs" role="tablist">
+            <button type="button" class="cat-btn active" id="catBtn-travel" onclick="selectCategory('travel')">
+              <span class="cat-icon">🚗</span>
+              <span class="cat-btn-text">
+                <span>1. การเดินทางมาร่วมงาน</span>
+                <span class="cat-scope-sub">Scope 1 &amp; Scope 3</span>
+              </span>
+            </button>
+            <button type="button" class="cat-btn" id="catBtn-food" onclick="selectCategory('food')">
+              <span class="cat-icon">🍱</span>
+              <span class="cat-btn-text">
+                <span>2. อาหาร ขนม &amp; ของบริจาค</span>
+                <span class="cat-scope-sub">Scope 3 (Purchased Goods)</span>
+              </span>
+            </button>
+            <button type="button" class="cat-btn" id="catBtn-waste" onclick="selectCategory('waste')">
+              <span class="cat-icon">♻️</span>
+              <span class="cat-btn-text">
+                <span>3. จัดการขยะ &amp; ของเหลือ</span>
+                <span class="cat-scope-sub">Scope 3 (Waste &amp; Circular)</span>
+              </span>
+            </button>
+            <button type="button" class="cat-btn" id="catBtn-energy" onclick="selectCategory('energy')">
+              <span class="cat-icon">⚡</span>
+              <span class="cat-btn-text">
+                <span>4. ไฟฟ้า &amp; เชื้อเพลิงหน้างาน</span>
+                <span class="cat-scope-sub">Scope 1 &amp; Scope 2</span>
+              </span>
+            </button>
+          </div>
+
+          <form id="csrEntryForm" onsubmit="handleFormSubmit(event)" novalidate>
+
+            <!-- ================= CATEGORY 1: TRAVEL & COMMUTING ================= -->
+            <div id="fields-travel">
+              <div class="condition-card">
+                <div class="condition-card-title">
+                  <span>รูปแบบยานพาหนะและการเดินทาง</span>
+                  <span id="travelScopeTag" class="scope-badge scope-3">Scope 3</span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="travelMode">เดินทางมาร่วมงานด้วยวิธีใด</label>
+                  <select id="travelMode" class="form-control" onchange="handleTravelModeChange()">
+                    <optgroup label="รถยนต์ส่วนตัว / รถผู้มาร่วมงาน (Scope 3)">
+                      <option value="private_gasoline" data-scope="Scope 3" data-label="รถยนต์ส่วนตัว (เบนซิน/แก๊สโซฮอล์)">รถยนต์ส่วนตัว — น้ำมันเบนซิน / แก๊สโซฮอล์</option>
+                      <option value="private_diesel" data-scope="Scope 3" data-label="รถยนต์ส่วนตัว / กระบะ / PPV (ดีเซล)">รถยนต์ส่วนตัว / กระบะ / PPV — น้ำมันดีเซล</option>
+                      <option value="private_hybrid" data-scope="Scope 3" data-label="รถยนต์ส่วนตัว Hybrid (HEV / PHEV)">รถยนต์ส่วนตัว — ไฮบริด (Hybrid HEV / PHEV)</option>
+                      <option value="private_ev" data-scope="Scope 3" data-label="รถยนต์ไฟฟ้าส่วนตัว 100% (EV)">รถยนต์ไฟฟ้าส่วนตัว 100% (EV Car)</option>
+                      <option value="carpool_passenger" data-scope="Scope 3" data-label="ติดรถคนอื่นมา (Carpool / อาศัยนั่งมาด้วย)">ติดรถคนอื่นมา (Carpool / อาศัยนั่งมากับเพื่อน)</option>
+                      <option value="motorbike" data-scope="Scope 3" data-label="รถจักรยานยนต์ (มอเตอร์ไซค์)">รถจักรยานยนต์ (มอเตอร์ไซค์)</option>
+                    </optgroup>
+                    <optgroup label="รถส่วนกลาง / รถตู้ / รถเช่าเหมา (Scope 1 &amp; Scope 3)">
+                      <option value="dusit_van" data-scope="Scope 1" data-label="รถตู้ส่วนกลางของดุสิต (Company Van)">นั่งรถตู้ส่วนกลางของดุสิต (Scope 1: รถองค์กร)</option>
+                      <option value="dusit_truck" data-scope="Scope 1" data-label="รถกระบะ/รถบรรทุกขนของดุสิต (Company Fleet)">รถกระบะ/รถบรรทุกขนของดุสิต (Scope 1: รถองค์กร)</option>
+                      <option value="charter_van" data-scope="Scope 3" data-label="รถตู้เช่าเหมา (Chartered Van)">นั่งรถตู้เช่าเหมา (Scope 3: รถเช่าภายนอก)</option>
+                      <option value="charter_bus" data-scope="Scope 3" data-label="รถบัสปรับอากาศเช่าเหมา">นั่งรถบัสปรับอากาศเช่าเหมา (Scope 3)</option>
+                      <option value="public_transit" data-scope="Scope 3" data-label="รถโดยสารสาธารณะ / รถทัวร์ / แท็กซี่">รถโดยสารสาธารณะ / รถทัวร์ / แท็กซี่ (Scope 3)</option>
+                    </optgroup>
+                    <optgroup label="อื่นๆ">
+                      <option value="other" data-scope="Scope 3" data-label="อื่นๆ">อื่นๆ (ระบุวิธีเดินทางเอง...)</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <div id="customTravelModeWrap" class="custom-input-box hidden" style="margin-bottom: 12px;">
+                  <label class="form-label" for="customTravelModeInput">ระบุประเภทยานพาหนะ / การเดินทางอื่นๆ</label>
+                  <input type="text" id="customTravelModeInput" class="form-control" placeholder="เช่น รถสองแถวรับจ้าง / รถกระบะไฟฟ้า EV" oninput="updateLivePreview()">
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="travelRole">เงื่อนไขการนับจำนวนรถ</label>
+                    <select id="travelRole" class="form-control" onchange="updateLivePreview()">
+                      <option value="driver_owner">เป็นเจ้าของรถ / ตัวแทนคัน (นับจำนวนคัน)</option>
+                      <option value="passenger_only">เป็นผู้โดยสาร / ติดรถคนอื่นมา (นับเฉพาะคน ไม่นับรถซ้ำ)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="fuelDetail">ชนิดพลังงาน / เชื้อเพลิง</label>
+                    <select id="fuelDetail" class="form-control" onchange="updateLivePreview()">
+                      <option value="แก๊สโซฮอล์ 95 / 91 / E20">แก๊สโซฮอล์ 95 / 91 / E20</option>
+                      <option value="ดีเซล B7 / ดีเซลหมุนเร็ว">ดีเซล B7 / ดีเซลหมุนเร็ว</option>
+                      <option value="ไฟฟ้า 100% (EV Battery)">ไฟฟ้า 100% (EV Battery)</option>
+                      <option value="ไฮบริด (น้ำมัน + ไฟฟ้า)">ไฮบริด (น้ำมัน + ไฟฟ้า)</option>
+                      <option value="LPG / NGV">แก๊ส LPG / NGV</option>
+                      <option value="ไม่ทราบชนิดเชื้อเพลิง">ไม่ทราบชนิดเชื้อเพลิง</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label class="form-label" for="passengerCount">มากันกี่คน (ในคันนี้)</label>
+                    <input type="number" id="passengerCount" class="form-control" min="1" step="1" value="1" oninput="updateLivePreview()">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="vehicleCount">จำนวนรถ (คัน)</label>
+                    <input type="number" id="vehicleCount" class="form-control" min="0" step="1" value="1" oninput="updateLivePreview()">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="distanceKm">ระยะทางรวม (กม.)</label>
+                    <input type="number" id="distanceKm" class="form-control" min="1" step="any" placeholder="เช่น 340" oninput="updateLivePreview()">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="originInput">เดินทางมาจากจุดเริ่มต้นใด</label>
+                    <input type="text" id="originInput" class="form-control" placeholder="เช่น กรุงเทพฯ / พัทยา / อ.เมืองระยอง" oninput="updateLivePreview()">
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="tripType">รูปแบบเที่ยวเดินทาง</label>
+                    <select id="tripType" class="form-control" onchange="updateLivePreview()">
+                      <option value="ไป-กลับ (Round Trip)">รวมระยะทาง ไป-กลับ แล้ว</option>
+                      <option value="ขาเดียว (One Way)">เฉพาะขาเดียว (One Way)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= CATEGORY 2: FOOD, SNACKS & DONATED ITEMS ================= -->
+            <div id="fields-food" class="hidden">
+              <div class="condition-card">
+                <div class="condition-card-title">
+                  <span>รายละเอียดอาหาร ขนม และสิ่งของที่เตรียมมา</span>
+                  <span class="scope-badge scope-3">Scope 3</span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="foodCategory">หมวดอาหาร / ขนม / สิ่งของบริจาค</label>
+                  <select id="foodCategory" class="form-control" onchange="handleFoodChange()">
+                    <optgroup label="ขนม เบเกอรี่ และของว่าง">
+                      <option value="เบเกอรี่โฮมเมด / ขนมปัง / เค้กจากครัวดุสิต">เบเกอรี่โฮมเมด / ขนมปัง / เค้กจากครัวดุสิต</option>
+                      <option value="ชุดขนมว่าง (Snack Box)">ชุดขนมว่างจัดชุด (Snack Box)</option>
+                      <option value="ขนมไทย / ขนมพื้นบ้านระยอง">ขนมไทย / ขนมพื้นบ้านท้องถิ่นระยอง</option>
+                      <option value="ขนมซองสำเร็จรูป / ขนมขบเคี้ยว">ขนมซองสำเร็จรูป / ขนมขบเคี้ยว</option>
+                      <option value="ผลไม้สดตามฤดูกาล">ผลไม้สดตามฤดูกาล (เช่น เงาะ มังคุด แตงโม กล้วย)</option>
+                    </optgroup>
+                    <optgroup label="มื้ออาหารจัดเลี้ยง (แยกตามประเภทโปรตีน)">
+                      <option value="อาหารจานหลัก (เมนูไก่ / ไข่)">อาหารจานหลัก — เมนูไก่ / ไข่</option>
+                      <option value="อาหารจานหลัก (เมนูหมู)">อาหารจานหลัก — เมนูหมู</option>
+                      <option value="อาหารจานหลัก (เมนูอาหารทะเล / ปลา)">อาหารจานหลัก — เมนูอาหารทะเล / ปลา</option>
+                      <option value="อาหารจานหลัก (เมนูเนื้อวัว)">อาหารจานหลัก — เมนูเนื้อวัว</option>
+                      <option value="อาหารมังสวิรัติ / Plant-based">อาหารมังสวิรัติ / Plant-based</option>
+                      <option value="ก๋วยเตี๋ยว / อาหารปรุงสดหน้างาน">ก๋วยเตี๋ยว / อาหารปรุงสดหม้อใหญ่หน้างาน</option>
+                      <option value="ไอศกรีมกะทิ / ไอศกรีมตักแจกเด็ก">ไอศกรีมถังตักแจกเด็กนักเรียน</option>
+                    </optgroup>
+                    <optgroup label="เครื่องดื่มและนม">
+                      <option value="นมกล่อง UHT / นมเปรี้ยว">นมกล่อง UHT / นมเปรี้ยว</option>
+                      <option value="น้ำผลไม้ / น้ำสมุนไพร">น้ำผลไม้ / น้ำสมุนไพรต้มสด</option>
+                      <option value="น้ำดื่มบรรจุขวด">น้ำดื่มบรรจุขวด</option>
+                      <option value="น้ำดื่มถังใหญ่ 20 ลิตร (ตู้กดเติม)">น้ำดื่มถังใหญ่ 20 ลิตร (สำหรับกดใส่แก้ว/กระติก)</option>
+                    </optgroup>
+                    <optgroup label="วัตถุดิบทำครัว &amp; สิ่งของบริจาคโรงเรียน">
+                      <option value="ข้าวสาร / อาหารแห้ง / เครื่องปรุง">ข้าวสาร / อาหารแห้ง / น้ำมันพืชบริจาคโรงครัว</option>
+                      <option value="อุปกรณ์การเรียน / หนังสือ / เครื่องเขียน">อุปกรณ์การเรียน / หนังสือ / เครื่องเขียน</option>
+                      <option value="อุปกรณ์กีฬา / ของเล่นเสริมพัฒนาการ">อุปกรณ์กีฬา / ของเล่นเสริมพัฒนาการ</option>
+                      <option value="other">อื่นๆ (ระบุรายการอาหารหรือสิ่งของเอง...)</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <div id="customFoodWrap" class="custom-input-box hidden" style="margin-bottom: 12px;">
+                  <label class="form-label" for="customFoodInput">ระบุชื่ออาหาร ขนม หรือสิ่งของบริจาคอื่นๆ</label>
+                  <input type="text" id="customFoodInput" class="form-control" placeholder="เช่น ข้าวเหนียวหมูปิ้ง / ข้าวโพดต้ม / พัดลมตั้งพื้นบริจาค" oninput="updateLivePreview()">
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="foodSource">เงื่อนไขที่มาของอาหาร/สิ่งของ</label>
+                    <select id="foodSource" class="form-control" onchange="handleFoodSourceChange()">
+                      <option value="วัตถุดิบท้องถิ่นใน จ.ระยอง (Local Sourcing)">ซื้อจากร้านค้า/วัตถุดิบท้องถิ่น จ.ระยอง</option>
+                      <option value="ผลิตจากครัวโรงแรมในเครือดุสิต">ผลิตจากครัวโรงแรมในเครือดุสิต</option>
+                      <option value="ขนส่งมาจากกรุงเทพฯ / ต่างจังหวัด">ซื้อและขนส่งมาจากกรุงเทพฯ / ต่างจังหวัด</option>
+                      <option value="อาหารส่วนเกินคุณภาพดี (Surplus Food Rescue)">กู้คืนอาหารส่วนเกินคุณภาพดี (Surplus Food)</option>
+                      <option value="ผู้ร่วมงานนำมาร่วมสมทบ">ผู้ร่วมงาน/แขกนำมาร่วมสมทบหน้างาน</option>
+                      <option value="other">อื่นๆ (ระบุแหล่งที่มาเอง...)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="foodPackaging">ลักษณะภาชนะ / บรรจุภัณฑ์ที่ใช้</label>
+                    <select id="foodPackaging" class="form-control" onchange="updateLivePreview()">
+                      <option value="ใช้ถาดหลุม/จานชามล้างใช้ซ้ำของโรงเรียน (Reusable)">ใช้ถาดหลุม/จานชามล้างใช้ซ้ำของโรงเรียน</option>
+                      <option value="กล่องกระดาษ / ชานอ้อยย่อยสลายได้">กล่องกระดาษ / ชานอ้อยย่อยสลายได้</option>
+                      <option value="กล่องพลาสติก / ถุงพลาสติกแยกชิ้น">กล่องพลาสติก / ถุงพลาสติกแยกชิ้น</option>
+                      <option value="กล่องนม UHT / ขวดพลาสติก">กล่องนม UHT / ขวดน้ำพลาสติก</option>
+                      <option value="ไม่มีบรรจุภัณฑ์ (เช่น ผลไม้เปลือกธรรมชาติ)">ไม่มีบรรจุภัณฑ์เดี่ยว (เช่น ผลไม้สด/ใส่หม้อรวม)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="customFoodSourceWrap" class="custom-input-box hidden" style="margin-bottom: 12px;">
+                  <label class="form-label" for="customFoodSourceInput">ระบุแหล่งที่มาเพิ่มเติม</label>
+                  <input type="text" id="customFoodSourceInput" class="form-control" placeholder="ระบุร้านค้าหรือแหล่งที่มา" oninput="updateLivePreview()">
+                </div>
+
+                <div class="form-row-3">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="foodQty">ปริมาณที่เตรียมมา</label>
+                    <input type="number" id="foodQty" class="form-control" min="0.1" step="any" placeholder="เช่น 300" oninput="updateLivePreview()">
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="foodUnit">หน่วยนับ</label>
+                    <select id="foodUnit" class="form-control" onchange="updateLivePreview()">
+                      <option value="ชุด/กล่อง">ชุด / กล่อง</option>
+                      <option value="ชิ้น/อัน">ชิ้น / อัน</option>
+                      <option value="มื้อ/จาน">มื้อ / จาน</option>
+                      <option value="กิโลกรัม (กก.)">กิโลกรัม (กก.)</option>
+                      <option value="ลิตร">ลิตร</option>
+                      <option value="แพ็ค/ลัง">แพ็ค / ลัง</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="foodServings">สำหรับเด็ก/ผู้รับ (คน)</label>
+                    <input type="number" id="foodServings" class="form-control" min="1" step="1" placeholder="เช่น 150" oninput="updateLivePreview()">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= CATEGORY 3: WASTE MANAGEMENT & CONDITIONS ================= -->
+            <div id="fields-waste" class="hidden">
+              <div class="condition-card">
+                <div class="condition-card-title">
+                  <span>การคัดแยกขยะและเงื่อนไขการจัดการปลายทาง</span>
+                  <span class="scope-badge scope-3">Scope 3</span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="wasteType">ประเภทขยะหรือของเหลือที่รวบรวมได้</label>
+                  <select id="wasteType" class="form-control" onchange="handleWasteChange()">
+                    <optgroup label="ขยะอินทรีย์และเศษอาหาร">
+                      <option value="เศษอาหารที่ทานเหลือ (Food Waste)">เศษอาหารที่ทานเหลือ (Food Waste)</option>
+                      <option value="เปลือกผลไม้ / เศษผักจากการเตรียมครัว">เปลือกผลไม้ / เศษผักจากการเตรียมครัว</option>
+                      <option value="ทานหมด 100% (Zero Food Waste - บันทึกน้ำหนักอาหารที่บริโภคหมด)">ทานหมด 100% ไม่มีเศษอาหารเหลือทิ้ง (Zero Food Waste)</option>
+                    </optgroup>
+                    <optgroup label="ขยะรีไซเคิลและบรรจุภัณฑ์">
+                      <option value="ขวดน้ำพลาสติกใส (PET)">ขวดน้ำพลาสติกใส (PET)</option>
+                      <option value="แก้วพลาสติก / กล่องอาหารพลาสติกสะอาด (PP/PS)">แก้วพลาสติก / กล่องพลาสติกสะอาด (PP/PS)</option>
+                      <option value="กล่องกระดาษขนม / ลังกระดาษลูกฟูก">กล่องกระดาษขนม / ลังกระดาษลูกฟูก</option>
+                      <option value="กล่องนม UHT / กล่องน้ำผลไม้ (พับแบน)">กล่องนม UHT / กล่องน้ำผลไม้ (แกะล้างพับแบน)</option>
+                      <option value="กระป๋องอลูมิเนียม / กระป๋องเครื่องดื่ม">กระป๋องอลูมิเนียม / กระป๋องเครื่องดื่ม</option>
+                      <option value="ขวดแก้ว">ขวดแก้ว</option>
+                    </optgroup>
+                    <optgroup label="ขยะทั่วไปและพลาสติกปนเปื้อน">
+                      <option value="ถุงพลาสติกปนเปื้อนอาหาร / ซองขนม (กำพร้า)">ถุงพลาสติกปนเปื้อนอาหาร / ซองขนมหลายชั้น</option>
+                      <option value="ภาชนะชานอ้อย / กระดาษสัมผัสอาหาร">ภาชนะชานอ้อย / กระดาษสัมผัสอาหาร</option>
+                      <option value="ขยะทั่วไปรวม (ไม่ได้คัดแยก)">ขยะทั่วไปรวม (ไม่ได้คัดแยก)</option>
+                      <option value="other">อื่นๆ (ระบุประเภทขยะเอง...)</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <div id="customWasteWrap" class="custom-input-box hidden" style="margin-bottom: 12px;">
+                  <label class="form-label" for="customWasteInput">ระบุประเภทขยะอื่นๆ</label>
+                  <input type="text" id="customWasteInput" class="form-control" placeholder="เช่น ช้อนส้อมพลาสติก / หลอดน้ำ / เศษใบตอง" oninput="updateLivePreview()">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="wasteCondition">เงื่อนไขและวิธีการจัดการปลายทาง (สำคัญสำหรับเลือกค่า EF)</label>
+                  <select id="wasteCondition" class="form-control" onchange="handleWasteConditionChange()">
+                    <option value="คัดแยกสะอาด ส่งธนาคารขยะโรงเรียน / โรงงานรีไซเคิล">คัดแยกสะอาด ส่งธนาคารขยะโรงเรียน / โรงงานรีไซเคิล</option>
+                    <option value="นำไปทำปุ๋ยหมักอินทรีย์ / เลี้ยงสัตว์ในชุมชน">นำไปทำปุ๋ยหมักอินทรีย์ / เลี้ยงสัตว์ในชุมชน</option>
+                    <option value="ส่งทำเชื้อเพลิงขยะ (RDF) / ขยะกำพร้า">รวบรวมส่งทำเชื้อเพลิงขยะ (RDF / วัดจากแดง ฯลฯ)</option>
+                    <option value="ล้างและนำภาชนะกลับมาใช้ซ้ำ (Reuse)">ล้างและนำภาชนะกลับมาใช้ซ้ำ (Reuse)</option>
+                    <option value="ทิ้งถังขยะเทศบาล (ส่งหลุมฝังกลบ Sanitary Landfill)">ทิ้งถังขยะเทศบาล (ส่งหลุมฝังกลบทั่วไป)</option>
+                    <option value="เทกองกลางแจ้ง (Open Dump)">เทกองกลางแจ้งในพื้นที่ (Open Dump)</option>
+                    <option value="other">อื่นๆ (ระบุวิธีการจัดการขยะเอง...)</option>
+                  </select>
+                </div>
+
+                <div id="customWasteCondWrap" class="custom-input-box hidden" style="margin-bottom: 12px;">
+                  <label class="form-label" for="customWasteCondInput">ระบุเงื่อนไขการจัดการขยะเพิ่มเติม</label>
+                  <input type="text" id="customWasteCondInput" class="form-control" placeholder="เช่น อาสาสมัครขนกลับไปรีไซเคิลที่กรุงเทพฯ" oninput="updateLivePreview()">
+                </div>
+
+                <div class="form-row-3">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="wasteCleanState">สภาพการคัดแยกหน้างาน</label>
+                    <select id="wasteCleanState" class="form-control" onchange="updateLivePreview()">
+                      <option value="เทเศษอาหารและล้างสะอาดแล้ว">เทเศษอาหาร/ล้างสะอาดแล้ว</option>
+                      <option value="แยกประเภทแต่ไม่ได้ล้าง">แยกประเภทแต่ไม่ได้ล้าง</option>
+                      <option value="ปะปนรวมกับขยะอื่น">ปะปนรวมกับขยะอื่น</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="wasteQty">น้ำหนัก / ปริมาณ</label>
+                    <input type="number" id="wasteQty" class="form-control" min="0.1" step="any" placeholder="เช่น 14.5" oninput="updateLivePreview()">
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="wasteUnit">หน่วย</label>
+                    <select id="wasteUnit" class="form-control" onchange="updateLivePreview()">
+                      <option value="กิโลกรัม (กก.)">กิโลกรัม (กก.)</option>
+                      <option value="ถุงดำ/กระสอบ">ถุงดำ / กระสอบ</option>
+                      <option value="ขวด/ชิ้น">ขวด / ชิ้น</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= CATEGORY 4: ON-SITE ENERGY, LPG & UTILITIES ================= -->
+            <div id="fields-energy" class="hidden">
+              <div class="condition-card">
+                <div class="condition-card-title">
+                  <span>การใช้ไฟฟ้า ก๊าซหุงต้ม และสาธารณูปโภคหน้างาน</span>
+                  <span id="energyScopeTag" class="scope-badge scope-2">Scope 2</span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="energyType">ประเภทพลังงานหรือทรัพยากรที่ใช้ในงาน</label>
+                  <select id="energyType" class="form-control" onchange="handleEnergyChange()">
+                    <optgroup label="Scope 2: การใช้ไฟฟ้าในโรงเรียนและจุดชาร์จ">
+                      <option value="ไฟฟ้า: ระบบเครื่องเสียง พัดลม และเวทีกิจกรรม" data-scope="Scope 2" data-unit="ชม.ใช้งาน">ไฟฟ้า: ระบบเครื่องเสียง พัดลมสนาม และเวทีกิจกรรม (Scope 2)</option>
+                      <option value="ไฟฟ้า: ห้องประชุมปรับอากาศ (แอร์)" data-scope="Scope 2" data-unit="ชม.ใช้งาน">ไฟฟ้า: เปิดแอร์ห้องประชุม/ห้องสมุดโรงเรียน (Scope 2)</option>
+                      <option value="ไฟฟ้า: ตู้แช่อาหาร กาต้มน้ำร้อน และอุปกรณ์ครัวไฟฟ้า" data-scope="Scope 2" data-unit="ชม.ใช้งาน">ไฟฟ้า: ตู้แช่ กาต้มน้ำ และเครื่องครัวไฟฟ้า (Scope 2)</option>
+                      <option value="ไฟฟ้า: จดเลขมิเตอร์ไฟฟ้ารวมของงาน (kWh)" data-scope="Scope 2" data-unit="kWh (หน่วยไฟ)">ไฟฟ้า: จดเลขมิเตอร์ไฟฟ้ารวมของงาน (kWh) (Scope 2)</option>
+                    </optgroup>
+                    <optgroup label="Scope 1: เชื้อเพลิงหุงต้มและเครื่องปั่นไฟหน้างาน">
+                      <option value="แก๊สหุงต้ม LPG ทำอาหารเลี้ยงเด็กนักเรียน" data-scope="Scope 1" data-unit="กก. (หรือถัง)">แก๊สหุงต้ม LPG ทำอาหารเลี้ยงนักเรียน (Scope 1)</option>
+                      <option value="น้ำมันดีเซล/เบนซิน สำหรับเครื่องปั่นไฟสนาม" data-scope="Scope 1" data-unit="ลิตร">น้ำมันสำหรับเครื่องปั่นไฟสำรองหน้างาน (Scope 1)</option>
+                      <option value="ถ่านไม้ / เชื้อเพลิงเตาปิ้งย่าง" data-scope="Scope 1" data-unit="กก.">ถ่านไม้ / เชื้อเพลิงเตาปิ้งย่างหน้างาน (Scope 1)</option>
+                    </optgroup>
+                    <optgroup label="Scope 3: น้ำประปา น้ำแข็ง และอื่นๆ">
+                      <option value="น้ำแข็งหลอด/น้ำแข็งบดสำหรับแช่อาหารและเครื่องดื่ม" data-scope="Scope 3" data-unit="กก. (กระสอบ)">น้ำแข็งสำหรับแช่อาหารและเครื่องดื่ม (Scope 3)</option>
+                      <option value="น้ำประปาสำหรับทำครัวและล้างจานหน้างาน" data-scope="Scope 3" data-unit="ลบ.ม. (หรือลิตร)">น้ำประปาสำหรับทำครัวและล้างภาชนะ (Scope 3)</option>
+                      <option value="other" data-scope="Scope 2" data-unit="หน่วย">อื่นๆ (ระบุการใช้พลังงาน/ทรัพยากรเอง...)</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <div id="customEnergyWrap" class="custom-input-box hidden" style="margin-bottom: 12px;">
+                  <label class="form-label" for="customEnergyInput">ระบุรายการพลังงานหรืออุปกรณ์หน้างานอื่นๆ</label>
+                  <input type="text" id="customEnergyInput" class="form-control" placeholder="เช่น พัดลมไอน้ำ 4 เครื่อง / เตาแก๊สปิกนิกกระป๋อง" oninput="updateLivePreview()">
+                </div>
+
+                <div class="form-row-3">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="energyDeviceCount">จำนวนอุปกรณ์/จุด</label>
+                    <input type="number" id="energyDeviceCount" class="form-control" min="1" step="1" value="1" oninput="updateLivePreview()">
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="energyQty">ปริมาณ / เวลาที่ใช้</label>
+                    <input type="number" id="energyQty" class="form-control" min="0.1" step="any" placeholder="เช่น 6" oninput="updateLivePreview()">
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="energyUnit">หน่วยวัด</label>
+                    <select id="energyUnit" class="form-control" onchange="updateLivePreview()">
+                      <option value="ชม.ใช้งาน">ชั่วโมงใช้งาน (ชม.)</option>
+                      <option value="kWh (หน่วยไฟ)">หน่วยไฟฟ้า (kWh)</option>
+                      <option value="กิโลกรัม (กก.)">กิโลกรัม (กก.)</option>
+                      <option value="ลิตร">ลิตร</option>
+                      <option value="ถัง / กระสอบ">ถัง / กระสอบ</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Common Note / Location Input -->
+            <div class="form-group">
+              <label class="form-label" for="noteInput">หมายเหตุเพิ่มเติม / จุดกิจกรรม / ชื่อรถที่ติดมาด้วย</label>
+              <input
+                type="text"
+                id="noteInput"
+                class="form-control"
+                placeholder="เช่น ติดรถคุณสมชาย ทะเบียน กข-1234 / โรงอาหารโรงเรียนบ้านค่าย"
+                oninput="updateLivePreview()"
+              >
+            </div>
+
+            <!-- Live Preview Box (No Carbon Calc — Raw Structured Activity Summary) -->
+            <div class="activity-summary-preview">
+              <div class="summary-header">
+                <span class="summary-title">สรุปข้อมูลกิจกรรมที่เตรียมบันทึก</span>
+                <span id="previewScopePill" class="scope-badge scope-3">Scope 3</span>
+              </div>
+              <div class="summary-text" id="livePreviewMain">กรุณาระบุจำนวนหรือระยะทางเพื่อเตรียมบันทึก</div>
+              <div class="summary-subtext" id="livePreviewSub">ข้อมูลจะถูกจัดเก็บแยกคอลัมน์ใน Google Sheets เพื่อนำไปคูณค่า Emission Factor ภายหลัง</div>
+            </div>
+
+            <div class="field-error" id="formErrorMsg">กรุณากรอกข้อมูลตัวเลขปริมาณ/ระยะทาง และระบุรายละเอียดให้ครบถ้วนก่อนกดบันทึก</div>
+
+            <button type="submit" class="btn-line-submit" id="submitBtn">
+              <span>+ บันทึกกิจกรรมลงตาราง Google Sheets</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Raw Activity KPIs + Google Sheets Database Table (Protected) -->
+      <div class="panel-stack">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">ผู้เดินทาง &amp; ยานพาหนะ</div>
+            <div class="kpi-value" style="color: var(--dusit-teal);">
+              <span id="kpiPeople">0</span><span class="kpi-unit">คน</span>
+            </div>
+            <div class="kpi-sub">จากรถที่บันทึก <strong id="kpiVehicles">0</strong> คัน (<span id="kpiTotalKm">0</span> กม.)</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">รายการอาหาร &amp; สิ่งของ</div>
+            <div class="kpi-value" style="color: var(--blue);">
+              <span id="kpiFoodCount">0</span><span class="kpi-unit">รายการ</span>
+            </div>
+            <div class="kpi-sub">ปริมาณสะสมรวม <strong id="kpiFoodQty">0</strong> หน่วย</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">ขยะที่รวบรวม &amp; คัดแยก</div>
+            <div class="kpi-value" style="color: var(--sheets-green);">
+              <span id="kpiWasteKg">0.0</span><span class="kpi-unit">กก.</span>
+            </div>
+            <div class="kpi-sub">บันทึกการจัดการขยะ <strong id="kpiWasteCount">0</strong> รายการ</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">จำนวนข้อมูลแยกตาม Scope</div>
+            <div class="kpi-value" style="color: var(--amber);">
+              <span id="kpiTotalRows">0</span><span class="kpi-unit">แถวข้อมูล</span>
+            </div>
+            <div class="kpi-sub">
+              S1: <strong id="countS1">0</strong> • S2: <strong id="countS2">0</strong> • S3: <strong id="countS3">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Sheets Database View Locked Overlay -->
+        <div id="databaseLockOverlay" class="lock-overlay">
+          <div style="font-size: 40px; margin-bottom: 12px;">🔒</div>
+          <h2 class="empty-state-title">พื้นที่สรุปฐานข้อมูล (Admin & Executive Area)</h2>
+          <p class="empty-state-desc" style="margin-bottom: 16px; color: var(--muted); font-size: 13.5px; max-width: 480px; margin-left: auto; margin-right: auto;">
+            เพื่อความปลอดภัยด้านข้อมูล (PDPA) และความมั่นคงปลอดภัยตามโครงสร้าง Back-end/Front-end ตารางรายชื่อผู้บันทึกและการจัดการจะถูกจำกัดสิทธิ์เฉพาะผู้มีรหัสผ่านเท่านั้น
+          </p>
+          <div style="display: flex; gap: 8px; justify-content: center; max-width: 320px; margin: 0 auto;">
+            <input type="password" id="adminPinInput" class="form-control" style="text-align: center;" placeholder="กรอกรหัสผ่านผู้ดูแลระบบ">
+            <button type="button" class="btn-secondary" onclick="unlockAdminDatabase()" style="background: var(--dusit-teal); color: white; border-color: var(--dusit-teal); font-weight: 600;">ปลดล็อก</button>
+          </div>
+          <p id="unlockErrorMsg" style="color: var(--danger); font-size: 12px; margin-top: 10px; display: none; font-weight: 500;">❌ รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
+        </div>
+
+        <!-- Google Sheets Database Table (Unlocked Content) -->
+        <div class="card hidden" id="databaseContentCard">
+          <div class="sheets-header">
+            <div class="sheets-title-group">
+              <div class="sheets-icon">⊞</div>
+              <div>
+                <h2 class="sheets-title" style="display: flex; align-items: center; gap: 8px;">
+                  <span>Google Sheets Database: CSR_Activity_Logs</span>
+                  <span style="font-size: 11px; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 99px; font-weight: 600;">ผู้ดูแลระบบ (Admin Mode)</span>
+                </h2>
+                <p class="sheets-subtitle">ตารางเก็บข้อมูลดิบแยกตาม Scope 1, 2, 3 พร้อมสถานะความยินยอม PDPA</p>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <div class="scope-filter-bar" role="group" aria-label="กรองข้อมูลตาม Scope">
+                <button type="button" class="filter-pill active" id="filter-all" onclick="setScopeFilter('all')">ทั้งหมด</button>
+                <button type="button" class="filter-pill" id="filter-Scope 1" onclick="setScopeFilter('Scope 1')">Scope 1</button>
+                <button type="button" class="filter-pill" id="filter-Scope 2" onclick="setScopeFilter('Scope 2')">Scope 2</button>
+                <button type="button" class="filter-pill" id="filter-Scope 3" onclick="setScopeFilter('Scope 3')">Scope 3</button>
+              </div>
+              <button type="button" class="btn-secondary" onclick="lockAdminDatabase()" style="font-size: 11px; padding: 4px 8px; border-color: #fca5a5; color: #b91c1c;">🔐 ล็อกตาราง</button>
+            </div>
+          </div>
+
+          <div class="webhook-bar">
+            <label class="webhook-label" for="webhookUrlInput">Google Sheets ส่วนกลางของ Admin (Web App URL):</label>
+            <input
+              type="url"
+              id="webhookUrlInput"
+              class="webhook-input"
+              placeholder="วาง Web App URL (.../exec) ของ Google Sheets ส่วนกลางของ Admin ที่นี่"
+              oninput="handleAdminWebhookChange()"
+            >
+            <span class="webhook-status" id="webhookSyncStatus">รวบรวมข้อมูลเข้าตารางส่วนกลางของ Admin</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="sheets-table" aria-label="ตารางฐานข้อมูลกิจกรรม CSR">
+              <thead>
+                <tr>
+                  <th class="row-index">#</th>
+                  <th>เวลา</th>
+                  <th>ผู้บันทึก &amp; กลุ่ม</th>
+                  <th>PDPA Consent</th>
+                  <th>Scope</th>
+                  <th>หมวดกิจกรรม</th>
+                  <th>รายการกิจกรรม</th>
+                  <th>เงื่อนไข / รายละเอียดประกอบ</th>
+                  <th class="num-col">จำนวนคน</th>
+                  <th class="num-col">ปริมาณดิบ</th>
+                  <th>หมายเหตุ</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="sheetsTableBody">
+                <!-- Populated dynamically; starts empty -->
+              </tbody>
+            </table>
+            <div id="emptyTableState" class="empty-state">
+              <p class="empty-state-title">ยังไม่มีข้อมูลกิจกรรมในตาราง</p>
+              <p class="empty-state-desc">
+                เลือกหมวดกิจกรรมจากหน้าจอด้านซ้าย (การเดินทาง, อาหาร/ขนม, การจัดการขยะ หรือพลังงานหน้างาน) แล้วกดบันทึกเพื่อรวบรวมข้อมูลดิบเข้าสู่ตารางส่วนกลางของ Admin
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ลิงก์ Google Sheets ส่วนกลางของ Admin (สามารถวาง URL .../exec ลงในตัวแปรนี้โดยตรงเพื่อให้ผู้ร่วมงานทุกคนส่งข้อมูลเข้าชีทกลางของ Admin เดียวกันทันที)
+    const CENTRAL_ADMIN_SHEETS_URL = '';
+
+    // Application State (starts empty)
+    let activeCategory = 'travel';
+    let currentScopeFilter = 'all';
+    let logs = [];
+    let isDbUnlocked = false;
+    let adminWebhookUrl = CENTRAL_ADMIN_SHEETS_URL;
+
+    try {
+      const savedUrl = localStorage.getItem('csr_central_admin_sheets_url');
+      if (!adminWebhookUrl && savedUrl) {
+        adminWebhookUrl = savedUrl;
+      }
+    } catch (e) {}
+
+    function handleAdminWebhookChange() {
+      const inputEl = document.getElementById('webhookUrlInput');
+      adminWebhookUrl = inputEl.value.trim() || CENTRAL_ADMIN_SHEETS_URL;
+      try {
+        localStorage.setItem('csr_central_admin_sheets_url', adminWebhookUrl);
+      } catch (e) {}
+      const statusEl = document.getElementById('webhookSyncStatus');
+      statusEl.textContent = adminWebhookUrl
+        ? 'เชื่อมกับ Google Sheets ส่วนกลางของ Admin แล้ว'
+        : 'รวบรวมข้อมูลเข้าตารางส่วนกลางของ Admin';
+    }
+
+    function getActiveParticipantGroup() {
+      const groupInput = document.getElementById('participantGroup').value.trim();
+      return groupInput || 'บริษัท/สังกัดส่วนตัว';
+    }
+
+    function updateRecorderProfile() {
+      const nameInput = document.getElementById('recorderNameInput').value.trim();
+      const pdpaConsent = document.getElementById('pdpaConsentInput').checked;
+      
+      let displayName = nameInput || 'ผู้เข้าร่วมกิจกรรม';
+      const groupName = getActiveParticipantGroup();
+
+      // Mask displayName for user profile preview if PDPA not consented
+      if (!pdpaConsent && nameInput) {
+        displayName = maskString(nameInput, false);
+      }
+
+      document.getElementById('displayRecorderName').textContent = displayName;
+      document.getElementById('displayRecorderGroup').textContent = 'มาจาก: ' + groupName;
+      document.getElementById('avatarInitials').textContent = displayName.slice(0, 2);
+      updateLivePreview();
+    }
+
+    // Secure simple Hashing function & Masking representation for PDPA Privacy
+    function simpleHash(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = (hash << 5) - hash + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return Math.abs(hash).toString(16).padStart(8, '0');
+    }
+
+    function maskString(str, consent) {
+      if (consent || !str) return str;
+      if (str.length <= 2) return str[0] + '***';
+      const visibleStart = str.slice(0, 2);
+      const visibleEnd = str.slice(-1);
+      return visibleStart + '***' + visibleEnd + ' (Hash: ' + simpleHash(str) + ')';
+    }
+
+    function unlockAdminDatabase() {
+      const pin = document.getElementById('adminPinInput').value;
+      const errorEl = document.getElementById('unlockErrorMsg');
+      
+      if (pin === 'csr1234') {
+        isDbUnlocked = true;
+        document.getElementById('databaseLockOverlay').classList.add('hidden');
+        document.getElementById('databaseContentCard').classList.remove('hidden');
+        errorEl.style.display = 'none';
+        document.getElementById('adminPinInput').value = '';
+        const urlInput = document.getElementById('webhookUrlInput');
+        if (urlInput && adminWebhookUrl && !urlInput.value) {
+          urlInput.value = adminWebhookUrl;
+        }
+        renderSheetsTable();
+      } else {
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function lockAdminDatabase() {
+      isDbUnlocked = false;
+      document.getElementById('databaseLockOverlay').classList.remove('hidden');
+      document.getElementById('databaseContentCard').classList.add('hidden');
+    }
+
+    function selectCategory(category) {
+      activeCategory = category;
+      ['travel', 'food', 'waste', 'energy'].forEach(cat => {
+        document.getElementById('catBtn-' + cat).classList.toggle('active', cat === category);
+        document.getElementById('fields-' + cat).classList.toggle('hidden', cat !== category);
+      });
+      document.getElementById('formErrorMsg').style.display = 'none';
+      updateLivePreview();
+    }
+
+    function handleTravelModeChange() {
+      const select = document.getElementById('travelMode');
+      const val = select.value;
+      const customWrap = document.getElementById('customTravelModeWrap');
+      customWrap.classList.toggle('hidden', val !== 'other');
+
+      const roleSelect = document.getElementById('travelRole');
+      const vehInput = document.getElementById('vehicleCount');
+      const fuelSelect = document.getElementById('fuelDetail');
+
+      if (val === 'carpool_passenger') {
+        roleSelect.value = 'passenger_only';
+        vehInput.value = '0';
+      } else if (val === 'private_ev') {
+        roleSelect.value = 'driver_owner';
+        if (vehInput.value === '0') vehInput.value = '1';
+        fuelSelect.value = 'ไฟฟ้า 100% (EV Battery)';
+      } else if (val === 'private_hybrid') {
+        roleSelect.value = 'driver_owner';
+        if (vehInput.value === '0') vehInput.value = '1';
+        fuelSelect.value = 'ไฮบริด (น้ำมัน + ไฟฟ้า)';
+      } else if (val === 'private_diesel' || val === 'dusit_van' || val === 'dusit_truck') {
+        if (vehInput.value === '0') vehInput.value = '1';
+        fuelSelect.value = 'ดีเซล B7 / ดีเซลหมุนเร็ว';
+      } else if (val === 'private_gasoline') {
+        if (vehInput.value === '0') vehInput.value = '1';
+        fuelSelect.value = 'แก๊สโซฮอล์ 95 / 91 / E20';
+      }
+
+      updateLivePreview();
+    }
+
+    function handleFoodChange() {
+      const select = document.getElementById('foodCategory');
+      document.getElementById('customFoodWrap').classList.toggle('hidden', select.value !== 'other');
+      updateLivePreview();
+    }
+
+    function handleFoodSourceChange() {
+      const select = document.getElementById('foodSource');
+      document.getElementById('customFoodSourceWrap').classList.toggle('hidden', select.value !== 'other');
+      updateLivePreview();
+    }
+
+    function handleWasteChange() {
+      const select = document.getElementById('wasteType');
+      document.getElementById('customWasteWrap').classList.toggle('hidden', select.value !== 'other');
+      updateLivePreview();
+    }
+
+    function handleWasteConditionChange() {
+      const select = document.getElementById('wasteCondition');
+      document.getElementById('customWasteCondWrap').classList.toggle('hidden', select.value !== 'other');
+      updateLivePreview();
+    }
+
+    function handleEnergyChange() {
+      const select = document.getElementById('energyType');
+      const option = select.options[select.selectedIndex];
+      document.getElementById('customEnergyWrap').classList.toggle('hidden', select.value !== 'other');
+
+      const defaultUnit = option.getAttribute('data-unit');
+      const unitSelect = document.getElementById('energyUnit');
+      if (defaultUnit) {
+        for (let i = 0; i < unitSelect.options.length; i++) {
+          if (unitSelect.options[i].value === defaultUnit) {
+            unitSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      updateLivePreview();
+    }
+
+    function setScopeBadgeAppearance(el, scopeStr) {
+      el.textContent = scopeStr;
+      el.className = 'scope-badge ' + (
+        scopeStr === 'Scope 1' ? 'scope-1' :
+        scopeStr === 'Scope 2' ? 'scope-2' : 'scope-3'
+      );
+    }
+
+    function computeCurrentEntry() {
+      if (activeCategory === 'travel') {
+        const select = document.getElementById('travelMode');
+        const option = select.options[select.selectedIndex];
+        const scope = option.getAttribute('data-scope') || 'Scope 3';
+        let modeLabel = option.getAttribute('data-label');
+        if (select.value === 'other') {
+          const customText = document.getElementById('customTravelModeInput').value.trim();
+          modeLabel = customText ? 'อื่นๆ: ' + customText : '';
+        }
+
+        const role = document.getElementById('travelRole').value;
+        const fuel = document.getElementById('fuelDetail').value;
+        const passengers = parseInt(document.getElementById('passengerCount').value, 10) || 0;
+        const vehicles = role === 'passenger_only' ? 0 : (parseInt(document.getElementById('vehicleCount').value, 10) || 0);
+        const distance = parseFloat(document.getElementById('distanceKm').value) || 0;
+        const origin = document.getElementById('originInput').value.trim();
+        const tripType = document.getElementById('tripType').value;
+
+        setScopeBadgeAppearance(document.getElementById('travelScopeTag'), scope);
+
+        const roleText = role === 'passenger_only'
+          ? 'ติดรถ/ผู้โดยสาร (ไม่นับรถซ้ำ)'
+          : 'รถจำนวน ' + vehicles + ' คัน';
+
+        const conditionParts = [
+          roleText,
+          'นั่งมาด้วยกัน ' + passengers + ' คน',
+          'เชื้อเพลิง: ' + fuel,
+          tripType
+        ];
+        if (origin) {
+          conditionParts.push('ต้นทาง: ' + origin);
+        }
+
+        const valid = Boolean(modeLabel) && passengers > 0 && distance > 0 && (role === 'passenger_only' || vehicles > 0);
+
+        return {
+          valid: valid,
+          scope: scope,
+          categoryKey: 'travel',
+          categoryLabel: '1. การเดินทาง',
+          itemTitle: modeLabel || 'ระบุวิธีเดินทาง',
+          conditionDetails: conditionParts.join(' | '),
+          peopleCount: passengers,
+          vehicleCount: vehicles,
+          quantity: distance,
+          unit: 'กม.',
+          previewMain: '🚗 ' + (modeLabel || '...') + ' — ระยะทาง ' + distance + ' กม.',
+          previewSub: conditionParts.join(' • ')
+        };
+      }
+
+      if (activeCategory === 'food') {
+        const select = document.getElementById('foodCategory');
+        let itemTitle = select.value;
+        if (itemTitle === 'other') {
+          const customText = document.getElementById('customFoodInput').value.trim();
+          itemTitle = customText ? 'อื่นๆ: ' + customText : '';
+        }
+
+        const sourceSelect = document.getElementById('foodSource');
+        let sourceText = sourceSelect.value;
+        if (sourceText === 'other') {
+          const customSource = document.getElementById('customFoodSourceInput').value.trim();
+          sourceText = customSource ? 'ที่มาอื่นๆ: ' + customSource : '';
+        }
+
+        const packaging = document.getElementById('foodPackaging').value;
+        const qty = parseFloat(document.getElementById('foodQty').value) || 0;
+        const unit = document.getElementById('foodUnit').value;
+        const servings = parseInt(document.getElementById('foodServings').value, 10) || 0;
+
+        const conditionParts = [
+          'ที่มา: ' + (sourceText || '-'),
+          'ภาชนะ: ' + packaging
+        ];
+        if (servings > 0) {
+          conditionParts.push('สำหรับผู้รับ ' + servings + ' คน');
+        }
+
+        const valid = Boolean(itemTitle) && Boolean(sourceText) && qty > 0;
+
+        return {
+          valid: valid,
+          scope: 'Scope 3',
+          categoryKey: 'food',
+          categoryLabel: '2. อาหาร & ของบริจาค',
+          itemTitle: itemTitle || 'ระบุรายการอาหาร/สิ่งของ',
+          conditionDetails: conditionParts.join(' | '),
+          peopleCount: servings,
+          vehicleCount: 0,
+          quantity: qty,
+          unit: unit,
+          previewMain: '🍱 ' + (itemTitle || '...') + ' — จำนวน ' + qty + ' ' + unit,
+          previewSub: conditionParts.join(' • ')
+        };
+      }
+
+      if (activeCategory === 'waste') {
+        const select = document.getElementById('wasteType');
+        let itemTitle = select.value;
+        if (itemTitle === 'other') {
+          const customWaste = document.getElementById('customWasteInput').value.trim();
+          itemTitle = customWaste ? 'อื่นๆ: ' + customWaste : '';
+        }
+
+        const condSelect = document.getElementById('wasteCondition');
+        let condText = condSelect.value;
+        if (condText === 'other') {
+          const customCond = document.getElementById('customWasteCondInput').value.trim();
+          condText = customCond ? 'จัดการอื่นๆ: ' + customCond : '';
+        }
+
+        const cleanState = document.getElementById('wasteCleanState').value;
+        const qty = parseFloat(document.getElementById('wasteQty').value) || 0;
+        const unit = document.getElementById('wasteUnit').value;
+
+        const conditionParts = [
+          'วิธีจัดการ: ' + (condText || '-'),
+          'สภาพ: ' + cleanState
+        ];
+
+        const valid = Boolean(itemTitle) && Boolean(condText) && qty > 0;
+
+        return {
+          valid: valid,
+          scope: 'Scope 3',
+          categoryKey: 'waste',
+          categoryLabel: '3. จัดการขยะ',
+          itemTitle: itemTitle || 'ระบุประเภทขยะ',
+          conditionDetails: conditionParts.join(' | '),
+          peopleCount: 0,
+          vehicleCount: 0,
+          quantity: qty,
+          unit: unit,
+          previewMain: '♻️ ' + (itemTitle || '...') + ' — ปริมาณ ' + qty + ' ' + unit,
+          previewSub: conditionParts.join(' • ')
+        };
+      }
+
+      // energy
+      const select = document.getElementById('energyType');
+      const option = select.options[select.selectedIndex];
+      const scope = option.getAttribute('data-scope') || 'Scope 2';
+      let itemTitle = select.value;
+      if (itemTitle === 'other') {
+        const customEnergy = document.getElementById('customEnergyInput').value.trim();
+        itemTitle = customEnergy ? 'อื่นๆ: ' + customEnergy : '';
+      }
+
+      setScopeBadgeAppearance(document.getElementById('energyScopeTag'), scope);
+
+      const deviceCount = parseInt(document.getElementById('energyDeviceCount').value, 10) || 1;
+      const qty = parseFloat(document.getElementById('energyQty').value) || 0;
+      const unit = document.getElementById('energyUnit').value;
+
+      const conditionParts = [
+        'จำนวนอุปกรณ์/จุดใช้งาน: ' + deviceCount + ' จุด'
+      ];
+
+      const valid = Boolean(itemTitle) && deviceCount > 0 && qty > 0;
+
+      return {
+        valid: valid,
+        scope: scope,
+        categoryKey: 'energy',
+        categoryLabel: '4. ไฟฟ้า & เชื้อเพลิง',
+        itemTitle: itemTitle || 'ระบุการใช้พลังงาน',
+        conditionDetails: conditionParts.join(' | '),
+        peopleCount: 0,
+        vehicleCount: 0,
+        quantity: qty,
+        unit: unit,
+        previewMain: '⚡ ' + (itemTitle || '...') + ' — ' + qty + ' ' + unit,
+        previewSub: conditionParts.join(' • ')
+      };
+    }
+
+    function updateLivePreview() {
+      const entry = computeCurrentEntry();
+      const mainEl = document.getElementById('livePreviewMain');
+      const subEl = document.getElementById('livePreviewSub');
+      const pillEl = document.getElementById('previewScopePill');
+      const headerBadge = document.getElementById('activeScopeBadge');
+
+      setScopeBadgeAppearance(pillEl, entry.scope);
+      headerBadge.textContent = entry.scope;
+
+      if (entry.valid) {
+        mainEl.textContent = entry.previewMain;
+        subEl.textContent = entry.previewSub;
+      } else {
+        mainEl.textContent = 'กรุณากรอกข้อมูลตัวเลขและรายละเอียดในฟอร์มให้ครบถ้วน';
+        subEl.textContent = entry.previewSub;
+      }
+    }
+
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+      const entry = computeCurrentEntry();
+      const errorEl = document.getElementById('formErrorMsg');
+
+      if (!entry.valid) {
+        errorEl.style.display = 'block';
+        return;
+      }
+      errorEl.style.display = 'none';
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const recorder = document.getElementById('recorderNameInput').value.trim() || 'ผู้เข้าร่วมกิจกรรม';
+      const group = getActiveParticipantGroup();
+      const note = document.getElementById('noteInput').value.trim();
+      const pdpaConsent = document.getElementById('pdpaConsentInput').checked;
+
+      const newRow = {
+        id: Date.now(),
+        timestamp: timeStr,
+        recorder: recorder,
+        group: group,
+        pdpaConsent: pdpaConsent,
+        scope: entry.scope,
+        categoryKey: entry.categoryKey,
+        categoryLabel: entry.categoryLabel,
+        itemTitle: entry.itemTitle,
+        conditionDetails: entry.conditionDetails,
+        peopleCount: entry.peopleCount,
+        vehicleCount: entry.vehicleCount,
+        quantity: entry.quantity,
+        unit: entry.unit,
+        note: note || '-'
+      };
+
+      logs.push(newRow);
+      renderSheetsTable();
+
+      // ส่งข้อมูลเข้า Google Sheets ส่วนกลางของ Admin โดยตรง
+      const inputEl = document.getElementById('webhookUrlInput');
+      const webhookUrl = (inputEl && inputEl.value.trim()) || adminWebhookUrl || CENTRAL_ADMIN_SHEETS_URL;
+      const statusEl = document.getElementById('webhookSyncStatus');
+      if (webhookUrl) {
+        if (statusEl) statusEl.textContent = 'กำลังส่งข้อมูลเข้า Google Sheets ส่วนกลางของ Admin...';
+        const payloadForAdminSheet = Object.assign({}, newRow, {
+          recorder: maskString(newRow.recorder, newRow.pdpaConsent),
+          group: maskString(newRow.group, newRow.pdpaConsent)
+        });
+        try {
+          await fetch(webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payloadForAdminSheet)
+          });
+          if (statusEl) statusEl.textContent = 'ส่งเข้า Google Sheets ส่วนกลางของ Admin ล่าสุดเมื่อ ' + timeStr;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = 'บันทึกในตารางส่วนกลางแล้ว (รอการเชื่อมต่อ URL)';
+        }
+      }
+
+      // Reset quantity fields for convenient next logging
+      if (activeCategory === 'travel') {
+        document.getElementById('distanceKm').value = '';
+      } else if (activeCategory === 'food') {
+        document.getElementById('foodQty').value = '';
+        document.getElementById('foodServings').value = '';
+      } else if (activeCategory === 'waste') {
+        document.getElementById('wasteQty').value = '';
+      } else if (activeCategory === 'energy') {
+        document.getElementById('energyQty').value = '';
+      }
+      document.getElementById('noteInput').value = '';
+      updateLivePreview();
+    }
+
+    function setScopeFilter(scopeValue) {
+      currentScopeFilter = scopeValue;
+      ['all', 'Scope 1', 'Scope 2', 'Scope 3'].forEach(key => {
+        const btn = document.getElementById('filter-' + key);
+        if (btn) {
+          btn.classList.toggle('active', key === scopeValue);
+        }
+      });
+      renderSheetsTable();
+    }
+
+    function deleteRow(id) {
+      logs = logs.filter(item => item.id !== id);
+      renderSheetsTable();
+    }
+
+    function renderSheetsTable() {
+      // Compute KPI totals across all logs (even if locked)
+      let totalTravelPeople = 0;
+      let totalVehicles = 0;
+      let totalKm = 0;
+      let foodItemCount = 0;
+      let foodTotalQty = 0;
+      let wasteKgTotal = 0;
+      let wasteItemCount = 0;
+      let s1Count = 0;
+      let s2Count = 0;
+      let s3Count = 0;
+
+      logs.forEach(row => {
+        if (row.scope === 'Scope 1') s1Count++;
+        else if (row.scope === 'Scope 2') s2Count++;
+        else s3Count++;
+
+        if (row.categoryKey === 'travel') {
+          totalTravelPeople += row.peopleCount;
+          totalVehicles += row.vehicleCount;
+          if (row.vehicleCount > 0) {
+            totalKm += row.quantity * row.vehicleCount;
+          } else {
+            totalKm += row.quantity;
+          }
+        } else if (row.categoryKey === 'food') {
+          foodItemCount++;
+          foodTotalQty += row.quantity;
+        } else if (row.categoryKey === 'waste') {
+          wasteItemCount++;
+          if (row.unit.includes('กก.')) {
+            wasteKgTotal += row.quantity;
+          }
+        }
+      });
+
+      document.getElementById('kpiPeople').textContent = totalTravelPeople.toLocaleString('th-TH');
+      document.getElementById('kpiVehicles').textContent = totalVehicles.toLocaleString('th-TH');
+      document.getElementById('kpiTotalKm').textContent = totalKm.toLocaleString('th-TH');
+      document.getElementById('kpiFoodCount').textContent = foodItemCount.toLocaleString('th-TH');
+      document.getElementById('kpiFoodQty').textContent = foodTotalQty.toLocaleString('th-TH');
+      document.getElementById('kpiWasteKg').textContent = wasteKgTotal.toFixed(1);
+      document.getElementById('kpiWasteCount').textContent = wasteItemCount.toLocaleString('th-TH');
+      document.getElementById('kpiTotalRows').textContent = logs.length.toLocaleString('th-TH');
+      document.getElementById('countS1').textContent = s1Count;
+      document.getElementById('countS2').textContent = s2Count;
+      document.getElementById('countS3').textContent = s3Count;
+
+      // Only render table DOM if unlocked
+      if (!isDbUnlocked) return;
+
+      const tbody = document.getElementById('sheetsTableBody');
+      const emptyState = document.getElementById('emptyTableState');
+      tbody.innerHTML = '';
+
+      const filteredLogs = currentScopeFilter === 'all'
+        ? logs
+        : logs.filter(r => r.scope === currentScopeFilter);
+
+      if (filteredLogs.length === 0) {
+        emptyState.style.display = 'block';
+      } else {
+        emptyState.style.display = 'none';
+      }
+
+      filteredLogs.forEach((row, index) => {
+        const tr = document.createElement('tr');
+        const scopeClass =
+          row.scope === 'Scope 1' ? 'scope-1' :
+          row.scope === 'Scope 2' ? 'scope-2' : 'scope-3';
+
+        const peopleText = row.peopleCount > 0 ? row.peopleCount + ' คน' : '-';
+        
+        // Secure Consent & PDPA Hashing / Masking representation
+        const finalRecorderName = maskString(row.recorder, row.pdpaConsent);
+        const finalGroup = maskString(row.group, row.pdpaConsent);
+        const consentBadge = row.pdpaConsent 
+          ? `<span style="font-size:11px; color:#15803d; font-weight:600;">✔️ ยินยอม (Public)</span>`
+          : `<span style="font-size:11px; color:#b91c1c; font-weight:600;">🔒 เข้ารหัส (Hashed)</span>`;
+
+        tr.innerHTML = `
+          <td class="row-index">${index + 1}</td>
+          <td style="white-space:nowrap;">${escapeHtml(row.timestamp)}</td>
+          <td>
+            <div style="font-weight:600;">${escapeHtml(finalRecorderName)}</div>
+            <div class="condition-list">${escapeHtml(finalGroup)}</div>
+          </td>
+          <td style="text-align:center;">${consentBadge}</td>
+          <td><span class="scope-badge ${scopeClass}">${escapeHtml(row.scope)}</span></td>
+          <td style="white-space:nowrap; font-weight:600;">${escapeHtml(row.categoryLabel)}</td>
+          <td style="font-weight:600;">${escapeHtml(row.itemTitle)}</td>
+          <td><div class="condition-list" style="color:var(--ink);">${escapeHtml(row.conditionDetails)}</div></td>
+          <td class="num-col">${escapeHtml(peopleText)}</td>
+          <td class="num-col" style="font-weight:700; color:var(--dusit-teal);">${row.quantity.toLocaleString('th-TH')} ${escapeHtml(row.unit)}</td>
+          <td>${escapeHtml(row.note)}</td>
+          <td><button type="button" class="btn-delete" onclick="deleteRow(${row.id})">ลบ</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function copyAppsScript() {
+      const code = document.getElementById('appsScriptCode').textContent;
+      const btn = document.getElementById('copyScriptBtn');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code).then(() => {
+          btn.textContent = 'คัดลอกเรียบร้อยแล้ว';
+          setTimeout(() => {
+            btn.textContent = 'คัดลอกโค้ด Apps Script';
+          }, 2000);
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initialize
+    updateLivePreview();
+    renderSheetsTable();
+  </script>
+</body>
+</html>
